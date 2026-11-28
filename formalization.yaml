@@ -34,7 +34,7 @@ sources:
     id: "doi:10.1134/S0001434614010295"
     type: "paper"
     location: "https://doi.org/10.1134/S0001434614010295"
-    relationship: "proves"
+    relationship: "independently-proves"
     note: >-
       Math. Notes 95 (2014), 277-281. Establishes the double exponential lower bound
       F(k) >= exp(exp((log 2 * log 3 / 3 + o(1)) * k / log k)). The Lean proof establishes this
