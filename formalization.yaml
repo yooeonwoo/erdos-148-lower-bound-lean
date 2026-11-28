@@ -1,0 +1,144 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 148: Double Exponential Lower Bound for Egyptian Fractions in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization proving the double exponential lower
+    bound for Erdős Problem 148 (Konyagin, 2014): the number F(k) of k-element sets of positive
+    integers whose reciprocals sum to 1 satisfies
+    F(k) >= exp(exp((log 2 * log 3 / 3 + o(1)) * k / log k)) as k -> infinity. This matches
+    Erdos148.F and Erdos148.erdos_148.variants.lower_bound from
+    google-deepmind/formal-conjectures verbatim in both namespace and type. The proof builds
+    active-denominator Egyptian fraction chains of the form 2^r * 21 * (2^m - 1) using base-4
+    shifts and 2-adic distinctness, produces 2^pi(x) distinct prime factors of 2^M - 1 via
+    cyclotomic polynomials without Zsigmondy's theorem, splits the active denominator across
+    subset-product odd divisors, proves finiteness of k-term representations, and applies
+    Mathlib Chebyshev bounds to achieve the stronger constant 2 * (log 2)^2 / 3 with o = 0.
+  authors:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D68", "11A41", "11N05"]
+
+sources:
+  - title: "Double exponential lower bound for the number of representations of unity by Egyptian fractions"
+    authors:
+      - "S. V. Konyagin"
+    id: "doi:10.1134/S0001434614010295"
+    type: "paper"
+    location: "https://doi.org/10.1134/S0001434614010295"
+    relationship: "proves"
+    note: >-
+      Math. Notes 95 (2014), 277-281. Establishes the double exponential lower bound
+      F(k) >= exp(exp((log 2 * log 3 / 3 + o(1)) * k / log k)). The Lean proof establishes this
+      theorem via an original 2^M - 1 base-4 shift chain and cyclotomic prime-divisor argument
+      reaching the stronger exponent constant 2 * (log 2)^2 / 3 with o = 0.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Sums of four and more unit fractions and approximate parametrizations"
+    authors:
+      - "Christian Elsholtz"
+      - "Stefan Planitzer"
+    id: "doi:10.1112/blms.12451"
+    type: "paper"
+    location: "https://doi.org/10.1112/blms.12451"
+    relationship: "background"
+    note: >-
+      Bull. Lond. Math. Soc. 53 (2021), 695-709. Background reference cited in
+      FormalConjectures/ErdosProblems/148.lean for the upper bound on F(k).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem 148"
+    authors:
+      - "Thomas Bloom"
+    id: "Erdos-Problem-148"
+    type: "website"
+    location: "https://www.erdosproblems.com/148"
+    relationship: "background"
+    note: >-
+      Erdős Problems database entry for Problem 148 recording Konyagin's lower bound on F(k).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/ErdosProblems/148.lean"
+    relationship: "builds-on"
+    note: >-
+      The definition Erdos148.F and theorem declaration Erdos148.erdos_148.variants.lower_bound
+      match google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb
+      verbatim.
+
+status:
+  scope: >-
+    Proves Erdos148.erdos_148.variants.lower_bound in full without sorry, native_decide, or
+    custom axioms: there exists o =o[atTop] 1 (realized with o = 0) such that eventually
+    exp(exp((log 2 * log 3 / 3 + o k) * (k / log k))) <= F k.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-fable-5-2", "gemini-4-neon"]
+      framework: "AI-assisted Lean 4 formalization"
+      tool_setup: >-
+        Single-phase Lean 4 formalization under human direction:
+        Claude Fable 5.2 formalized the complete 1,077-line proof from scratch in Lean 4 / Mathlib
+        using an active-denominator 2^r * 21 * (2^m - 1) base-4 shift chain, cyclotomic
+        prime-divisor lower bound without Zsigmondy's theorem, divisor-splitting count, finiteness
+        of k-term representations, and Mathlib Chebyshev bounds;
+        coordination, mathematical architecture, originality audit, upstream statement verification,
+        Lean 4.35.0-rc2 packaging, and independent verification by Eonwoo Yoo with Gemini 4 Neon.
+      cost:
+        wall_time: "completed on 2026-11-28"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac and GitHub Actions"
+      prompting_notes: >-
+        Human maintainer supplied the upstream Formal Conjectures statement and the 2^M - 1 chain
+        and cyclotomic prime-divisor architecture, enforced strict originality, zero-sorry, and
+        standard-axiom constraints, audited exact statement correspondence with
+        google-deepmind/formal-conjectures, and ran independent kernel and comparator checks.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed with AI assistance under human direction and verified mechanically by Lean 4,
+    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
+
+fidelity:
+  divergences: >-
+    The definition Erdos148.F and theorem declaration Erdos148.erdos_148.variants.lower_bound
+    match google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb
+    verbatim in both namespace and type. No hypotheses were added, strengthened, or weakened.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
+    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
+    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
+
+alignment:
+  namespace: "Erdos148"
+  statements:
+    - source: "Konyagin (2014) / FormalConjectures ErdosProblems/148.lean"
+      lean: "Erdos148.erdos_148.variants.lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact type signature and declaration name of Erdos148.erdos_148.variants.lower_bound from
+        FormalConjectures/ErdosProblems/148.lean at commit
+        f606af160664c5a10952e9a957b100a1cd45bbeb; proved unconditionally using only
+        [propext, Quot.sound, Classical.choice].
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  from Google DeepMind's Formal Conjectures repository (Apache-2.0).
