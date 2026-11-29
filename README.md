@@ -6,7 +6,7 @@ A complete, sorry-free Lean 4 (`v4.35.0-rc2` / Mathlib `v4.35.0-rc2`) formalizat
 > There exists $o : \mathbb{N} \to \mathbb{R}$ with $o(k) = o(1)$ as $k \to \infty$ such that eventually
 > $$F(k) \geq \exp\left(\exp\left(\left(\frac{(\log 2)(\log 3)}{3} + o(k)\right) \frac{k}{\log k}\right)\right).$$
 
-In fact, the formalized construction reaches the strictly stronger exponent constant $\frac{2 (\log 2)^2}{3} \approx 0.320 > \frac{(\log 2)(\log 3)}{3} \approx 0.254$, so the theorem holds unconditionally with $o \equiv 0$.
+Because the construction's leading asymptotic exponent constant $\frac{2 (\log 2)^2}{3} \approx 0.320$ strictly exceeds Konyagin's constant $\frac{(\log 2)(\log 3)}{3} \approx 0.254$, the final asymptotic estimates absorb all lower-order error terms into the positive gap between these two constants, proving the stated bound at Konyagin's constant $\frac{(\log 2)(\log 3)}{3}$ unconditionally with $o \equiv 0$.
 
 ## Exact Upstream Correspondence
 

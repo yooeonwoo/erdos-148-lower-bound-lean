@@ -14,7 +14,10 @@ project:
     shifts and 2-adic distinctness, produces 2^pi(x) distinct prime factors of 2^M - 1 via
     cyclotomic polynomials without Zsigmondy's theorem, splits the active denominator across
     subset-product odd divisors, proves finiteness of k-term representations, and applies
-    Mathlib Chebyshev bounds to achieve the stronger constant 2 * (log 2)^2 / 3 with o = 0.
+    Mathlib Chebyshev bounds. The construction has a larger leading asymptotic exponent
+    constant (2 * (log 2)^2 / 3 > log 2 * log 3 / 3), and the proof uses the positive gap
+    between the two constants to absorb lower-order losses and obtain the stated theorem at
+    Konyagin's constant (log 2 * log 3) / 3 with o = 0.
   authors:
     - name: "Eonwoo Yoo"
       github: "yooeonwoo"
@@ -38,8 +41,10 @@ sources:
     note: >-
       Math. Notes 95 (2014), 277-281. Establishes the double exponential lower bound
       F(k) >= exp(exp((log 2 * log 3 / 3 + o(1)) * k / log k)). The Lean proof establishes this
-      theorem via an original 2^M - 1 base-4 shift chain and cyclotomic prime-divisor argument
-      reaching the stronger exponent constant 2 * (log 2)^2 / 3 with o = 0.
+      theorem via an original 2^M - 1 base-4 shift chain and cyclotomic prime-divisor argument;
+      because the construction's leading asymptotic constant 2 * (log 2)^2 / 3 strictly exceeds
+      (log 2 * log 3) / 3, lower-order losses are absorbed into the constant gap to prove the
+      stated bound at Konyagin's constant with o = 0.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "Sums of four and more unit fractions and approximate parametrizations"
